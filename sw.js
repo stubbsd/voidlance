@@ -1,5 +1,5 @@
 /* VOIDLANCE offline service worker. Bump VERSION on every release. */
-const VERSION = 'voidlance-v1.0.0';
+const VERSION = 'voidlance-v1.0.1';
 const ASSETS = [
   './', 'index.html', 'game.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'

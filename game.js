@@ -143,7 +143,7 @@ let safe = { t: 0, r: 0, b: 0, l: 0 };
 let fireBtn = { x: 0, y: 0, r: 40 };
 let dragHint = { x: 0, y: 0, w: 0, h: 0 };
 let hudBtns = [];      // screen-space circles {id,x,y,r}
-let hudBox = null;     // landscape left-gutter box
+let hudBox = null;     // landscape score-panel box (right gutter)
 
 function readSafe() {
   const cs = getComputedStyle(safeProbe);
@@ -168,11 +168,11 @@ function resize() {
     layoutMode = 'landscape';
     scale = s; ox = safe.l + gutter; oy = safe.t;
     const r = clamp(gutter * 0.3, 44, 72);
-    fireBtn = { x: ox + fw + gutter / 2, y: safe.t + ah - r - 22, r };
-    dragHint = { x: safe.l + 14, y: safe.t + ah - 74, w: gutter - 28, h: 50 };
+    fireBtn = { x: safe.l + gutter / 2, y: safe.t + ah - r - 22, r };
+    dragHint = { x: ox + fw + 14, y: safe.t + ah - 74, w: gutter - 28, h: 50 };
     const br = 22, by = safe.t + 30;
-    hudBtns = [{ id: 'mute', x: ox + fw + gutter / 2 - 30, y: by, r: br }, { id: 'pause', x: ox + fw + gutter / 2 + 30, y: by, r: br }];
-    hudBox = { x: safe.l + 16, y: safe.t + 14, w: gutter - 32 };
+    hudBtns = [{ id: 'mute', x: safe.l + gutter / 2 - 30, y: by, r: br }, { id: 'pause', x: safe.l + gutter / 2 + 30, y: by, r: br }];
+    hudBox = { x: ox + fw + 16, y: safe.t + 14, w: gutter - 32 };
   } else {
     layoutMode = 'portrait';
     const barH = clamp(ah * 0.14, 96, 140);
@@ -180,8 +180,8 @@ function resize() {
     s = Math.min(aw / W, fh / H); fw = W * s;
     scale = s; ox = safe.l + (aw - fw) / 2; oy = safe.t + (fh - H * s) / 2;
     const r = clamp(barH * 0.4, 38, 54);
-    fireBtn = { x: safe.l + aw - r - 18, y: safe.t + ah - barH / 2, r };
-    dragHint = { x: safe.l + 16, y: safe.t + ah - barH / 2 - 22, w: Math.max(60, aw - 2 * r - 56), h: 44 };
+    fireBtn = { x: safe.l + r + 18, y: safe.t + ah - barH / 2, r };
+    dragHint = { x: safe.l + 2 * r + 40, y: safe.t + ah - barH / 2 - 22, w: Math.max(60, aw - 2 * r - 56), h: 44 };
     const m = toScreen(360, 22), p = toScreen(398, 22);
     hudBtns = [{ id: 'mute', x: m.x, y: m.y, r: Math.max(17 * scale, 22) }, { id: 'pause', x: p.x, y: p.y, r: Math.max(17 * scale, 22) }];
     hudBox = null;
